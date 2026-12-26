@@ -1,4 +1,4 @@
-import { portfolioContentSchema, type PortfolioContent, type Project } from './schema';
+import type { PortfolioContent, Project } from './types';
 
 const rawContent: PortfolioContent = {
   formspreeEndpoint: 'https://formspree.io/f/mgojvopg',
@@ -831,7 +831,7 @@ const rawContent: PortfolioContent = {
   ],
 };
 
-export const content: PortfolioContent = portfolioContentSchema.parse(rawContent);
+export const content: PortfolioContent = rawContent;
 
 export const flagshipProjects: Project[] = content.projects.filter((p) => p.featured);
 export const archiveProjects: Project[] = content.projects.filter((p) => !p.featured);

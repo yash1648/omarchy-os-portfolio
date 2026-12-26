@@ -1,7 +1,8 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
-import { ThemeProvider, useTheme } from '@/lib/theme';
+import { ThemeProvider } from '@/lib/theme';
+import { useTheme } from '@/lib/themeContext';
 import { SiteLayout } from '@/components/layout/SiteLayout';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { HomePage } from '@/pages/HomePage';
@@ -49,12 +50,17 @@ const ThemedToaster: React.FC = () => {
   return <Toaster theme={resolvedTheme} position="bottom-right" richColors />;
 };
 
+const RoutedBoundary: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { pathname } = useLocation();
+  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
+};
+
 const App: React.FC = () => (
   <ThemeProvider>
     <ThemedToaster />
     <BrowserRouter>
       <ScrollToTop />
-      <ErrorBoundary>
+      <RoutedBoundary>
         <Routes>
           <Route
             path="/desktop"
@@ -151,7 +157,7 @@ const App: React.FC = () => (
             }
           />
         </Routes>
-      </ErrorBoundary>
+      </RoutedBoundary>
     </BrowserRouter>
   </ThemeProvider>
 );

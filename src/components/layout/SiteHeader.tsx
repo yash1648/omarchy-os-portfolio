@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Monitor, Moon, Search, Sun, Laptop, X } from 'lucide-react';
 import { BrandMark } from '@/components/brand/BrandMark';
-import { useTheme } from '@/lib/theme';
+import { useTheme } from '@/lib/themeContext';
 import { cn } from '@/lib/utils';
 
 const navLinks = [

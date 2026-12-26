@@ -1,17 +1,12 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-
-export type ThemePreference = 'dark' | 'light' | 'system';
-export type ResolvedTheme = 'dark' | 'light';
-
-interface ThemeContextValue {
-  theme: ThemePreference;
-  resolvedTheme: ResolvedTheme;
-  setTheme: (next: ThemePreference) => void;
-  cycleTheme: () => void;
-}
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  ThemeContext,
+  type ResolvedTheme,
+  type ThemeContextValue,
+  type ThemePreference,
+} from './themeContext';
 
 const STORAGE_KEY = 'yb-theme';
-const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function getStoredTheme(): ThemePreference {
   try {
@@ -84,11 +79,3 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 };
-
-export function useTheme(): ThemeContextValue {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return ctx;
-}

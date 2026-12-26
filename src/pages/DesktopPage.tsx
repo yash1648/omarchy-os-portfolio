@@ -28,7 +28,7 @@ import {
 import { content } from '@/data/content';
 import { readSessionFlag, readStorage, writeSessionFlag, writeStorage } from '@/lib/preferences';
 import { usePageMeta } from '@/lib/seo';
-import { useTheme } from '@/lib/theme';
+import { useTheme } from '@/lib/themeContext';
 import { cn } from '@/lib/utils';
 import {
   createInitialState,

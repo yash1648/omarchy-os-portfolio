@@ -139,7 +139,7 @@ export const AboutPage: React.FC = () => {
                   </span>
                 ))}
               </div>
-              <div className="md:col-span-3 flex flex-wrap gap-x-2.5 gap-y-1 text-xs md:justify-end">
+              <div className="md:col-span-3 flex flex-col gap-1 text-xs md:items-end md:text-right">
                 {group.evidenceSlugs.map((slug) => {
                   const isFlagship = flagshipProjects.some((p) => p.slug === slug);
                   return isFlagship ? (

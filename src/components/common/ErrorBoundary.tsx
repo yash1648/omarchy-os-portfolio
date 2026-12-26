@@ -7,13 +7,19 @@ interface ErrorBoundaryState {
 }
 
 export class ErrorBoundary extends React.Component<
-  { children: React.ReactNode; fallbackTitle?: string },
+  { children: React.ReactNode; fallbackTitle?: string; resetKey?: string },
   ErrorBoundaryState
 > {
   state: ErrorBoundaryState = { hasError: false, message: '' };
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return { hasError: true, message: error.message || 'An unexpected rendering error occurred.' };
+  }
+
+  componentDidUpdate(prevProps: { resetKey?: string }): void {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, message: '' });
+    }
   }
 
   componentDidCatch(error: Error): void {

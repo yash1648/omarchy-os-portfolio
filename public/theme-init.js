@@ -15,4 +15,16 @@
   } catch (e) {
     document.documentElement.classList.add('dark');
   }
+
+  var fontLink = document.getElementById('google-fonts-css');
+  if (fontLink) {
+    var activateFonts = function () {
+      fontLink.rel = 'stylesheet';
+    };
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      activateFonts();
+    } else {
+      window.addEventListener('DOMContentLoaded', activateFonts, { once: true });
+    }
+  }
 })();

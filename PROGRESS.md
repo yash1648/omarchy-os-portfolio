@@ -1,28 +1,24 @@
-# PROGRESS.md — Portfolio 2.0 Redesign Checkpoints
+# PROGRESS.md — Portfolio 2.0 Redesign & Independent Release Audit
 
 Branch: `feat/portfolio-v2` (from `ec856de`)
 
-## Completed Stages (1–9)
-- **Stage 1 — Repository Audit, Baselines & Content Verification (Done):** Verified repo defects, baseline `npm audit` (30 total: 4 critical, 18 high, 7 moderate, 1 low), reconciled `public/resume.pdf`, verified all 4 flagship projects and 9 archive projects on GitHub/local repos, fixed 2 broken URLs and `pr-review-bot` language, copied real Omawall & ReelForge screenshots.
-- **Stage 2 — Design Spec, Architecture & Dependency Modernization (Done):** Wrote `DESIGN.md`, consolidated to `npm` + `package-lock.json`, removed stray files and unused runtime deps (`framer-motion`, Radix, CVA, `tailwindcss-animate`), enabled strict TypeScript + ESLint, reduced vulnerabilities from 30 (4 critical, 18 high) to **0 prod / 6 moderate dev-only** (`typescript-eslint` transitive `minimatch`).
-- **Stage 3 — Design System & Professional Website Pages (Done):** Dark/light/system tokens, original YB monogram SVG, `HomePage`, `ProjectsPage`, `AboutPage`, `ExperiencePage`, `ResumePage`, `WritingPage`, `ContactPage`, `NotFound`.
-- **Stage 4 — Flagship Project Case Studies (Done):** Shareable `/projects/:slug` pages for `omawall`, `career-scout-mcp`, `reelforge`, `brain-mcp` with accessible theme-aware inline SVG architecture diagrams, benchmarks w/ context, security notes, honest limitations and `InlineCodeText` rendering.
-- **Stage 5 — Omarchy Workstation 2.0 (Done):** Lazy-loaded `/desktop` chunk (`10.63 kB` gzip), pure tested window manager reducer, title-bar drag, snap left/right, min/max/restore/close, Escape & focus restore, live clock, mobile full-height panels, balanced 4×2 launcher grid, optional skippable boot splash, enhanced safe simulated terminal.
-- **Stage 6 — Interactions, Mobile & Accessibility (Done):** `Ctrl/Cmd+K` Command Palette, dark/light/system toggle, copy-email, skip link, semantic landmarks, live regions, `prefers-reduced-motion`. Fixed `label-content-name-mismatch` and `320px`/`768px` grid overflow (`min-w-0` + wrap-safe `StatusBadge`).
-- **Stage 7 — Performance, SEO & Security Hardening (Done):** Code-split routes, raster `public/og-image.png`, `public/sitemap.xml`, updated `public/robots.txt`, route meta/canonical/JSON-LD, hardened `vercel.json` CSP (`script-src 'self'`, `img-src 'self' data:`, no DiceBear), CSP-safe `public/theme-init.js`, `.github/workflows/ci.yml`.
-- **Stage 8 — Automated Tests, Visual Review & Polish (Done):**
-  - `npm run typecheck`: 0 errors.
-  - `npm run lint`: 0 errors (4 `react-refresh` warnings).
-  - `npm test`: 21/21 passed across 5 test files.
-  - `npm run build`: clean production build (`dist/` total 1.9M including screenshots & PDF).
-  - `npx playwright test`: 5/5 passed (all 13 routes, 0 console errors, 0 axe-core WCAG 2.2 AA violations dark & light, command palette + desktop window + terminal + Escape, mocked Formspree success/failure, mobile 390px & 320px).
-  - 42 screenshots captured across `1920×1080`, `1440×900`, `1280×800`, `768×1024`, `390×844`, `320×568` (dark & light): 0 overflows, 0 broken images, 1 `<h1>` per route. Two visual polish passes completed and re-verified.
-  - Local unthrottled Chromium lab metrics on `/`: `FCP 480 ms`, `LCP 480 ms`, `CLS 0`, `DCL 255 ms`, `Load 259 ms`.
-- **Stage 9 — Documentation & Release Readiness (Done):** Updated `README.md`, added `CHANGELOG.md`, clean commits on `feat/portfolio-v2`. Not pushed or deployed pending owner approval.
+## Completed Stages (1–9 + Independent Release Audit)
+- **Stages 1–9 (Initial Portfolio 2.0 Build):** Reconciled `public/resume.pdf` (kept unchanged), verified 4 flagship case studies + 9 archive repos + 16 LinkedIn posts, implemented multi-route professional portfolio and lazy-loaded Omarchy Workstation 2.0.
+- **Independent Release Audit & Final Polish (Done):**
+  - **Brand assets:** Replaced legacy lime-green maze `public/favicon.png` (39.1 KB) with crisp YB monogram `public/favicon.png` (2.4 KB) + `public/apple-touch-icon.png` (7.4 KB).
+  - **Zero warnings & zero vulnerabilities:** Split `src/lib/themeContext.ts` and `src/components/workstation/terminalCommands.ts` → **ESLint 0 errors, 0 warnings**. Upgraded `typescript-eslint` (`^8.77.0`) + `npm audit fix` → **0 vulnerabilities across dev + prod** (`297` packages, clean `npm ci`).
+  - **Bundle optimization:** Extracted static TS types (`src/data/types.ts`) so Zod validates in tests only → main chunk `index.js` dropped from `444.88 kB` (`134.95 kB` gzip) to **`358.01 kB` (`110.09 kB` gzip)** (`-24.9 kB` gzip, 0 Rollup warnings).
+  - **Static pre-rendering & SEO:** Added `src/entry-prerender.tsx` + `scripts/prerender.mjs` (wired into `npm run build`). All 13 HTML files (`dist/index.html`, `/projects`, 4 flagship case studies, `/about`, `/experience`, `/resume`, `/writing`, `/contact`, `/desktop`, and `dist/404.html`) contain route-specific `<title>`, meta description, canonical URL, Open Graph, Twitter cards, JSON-LD and semantic HTML crawlable without JavaScript. Updated `vercel.json` to `cleanUrls: true` / `trailingSlash: false` without catch-all rewrite so invalid routes return genuine HTTP `404`.
+  - **Hardening & UX polish:** Added `Tab`/`Shift+Tab` focus trap in `CommandPalette.tsx`, route-change `resetKey` auto-recovery in `ErrorBoundary.tsx`, right-aligned stacked evidence links on `AboutPage.tsx`, and CSP-safe non-blocking Google Fonts preload activation via `public/theme-init.js` (with `<noscript>` fallback).
+  - **Tests:** `npm ci` ✅, `typecheck` (0 errors) ✅, `lint` (0 errors, 0 warnings) ✅, `vitest` (**26/26 passed** across 6 files including new `edgeCases.test.tsx`) ✅, `playwright + axe-core` (**5/5 passed**, 0 console errors, 0 WCAG 2.2 AA violations dark & light) ✅.
+  - **Lighthouse (3-run median against local `vite preview`):**
+    - **Desktop:** Performance **`100`** (`[100, 100, 100]`), Accessibility **`100`**, Best Practices **`100`**, SEO **`100`**, LCP **`465 ms`**, FCP **`266 ms`**, TBT **`0 ms`**, CLS **`0`**.
+    - **Mobile:** Performance **`97`** (`[98, 97, 91]`), Accessibility **`100`**, Best Practices **`100`**, SEO **`100`**, LCP **`2,498 ms`**, FCP **`998 ms`**, TBT **`114 ms`**, CLS **`0`**.
+    - Note: lab measurements only; field INP/CrUX requires real production traffic.
+  - **Final screenshots & archive:** 27 screenshots (`1920×1080`, `1440×900`, `768×1024`, `390×844`, `320×568`, dark & light, workstation & terminal) — 0 overflows, 0 broken images, 1 `<h1>` per route. Archived to `portfolio-v2-release-audit-screenshots.tar.gz` (6.0 MB) outside tracked repo files.
 
-## Open Items for Owner Review
-- Personal phone number is embedded in `public/resume.pdf` (omitted from web UI); consider whether to publish a redacted PDF copy.
-- Graduation year for B.Tech Computer Engineering (`2025 – Present` in resume; stale `Expected: 2026` removed).
-- Location phrasing: using `Dhule, Maharashtra, India` (per resume PDF); college RCPIT is listed under `Shirpur, Maharashtra, India`.
-- Verify live production Lighthouse scores after deployment (only unthrottled local Chromium lab metrics measured here).
-- No live Formspree test email was sent (mocked in tests only to avoid spamming inbox).
+## Open Owner Decisions
+1. `public/resume.pdf` (preserved unchanged) includes personal phone number `+91 8793741648` (omitted from web UI). Decide whether to replace with a phone-redacted PDF before publishing.
+2. Confirm B.Tech graduation year (`2025 – Present` shown; stale `Expected: 2026` removed).
+3. Confirm location phrasing (`Dhule, Maharashtra, India` per resume PDF; college RCPIT is listed under `Shirpur, Maharashtra, India`).
+4. Approve pushing `feat/portfolio-v2` to open a Vercel preview PR and run a live Formspree end-to-end check on the preview URL.

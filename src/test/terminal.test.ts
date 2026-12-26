@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { executeTerminalCommand, getTabCompletion } from '@/components/workstation/TerminalApp';
+import { executeTerminalCommand, getTabCompletion } from '@/components/workstation/terminalCommands';
 
 function createCtx() {
   return {
