@@ -19,6 +19,7 @@ export const profileSchema = z.object({
   email: z.string().email(),
   github: z.string().url(),
   linkedin: z.string().url(),
+  x: z.string().url(),
   portfolioUrl: z.string().url(),
   resumeUrl: z.string().min(1),
   focusAreas: z.array(z.string().min(1)).min(1),
@@ -105,6 +106,7 @@ export const experienceSchema = z.object({
   role: z.string().min(1),
   duration: z.string().min(1),
   mode: z.string().min(1),
+  location: z.string().min(1).optional(),
   achievements: z.array(z.string().min(1)).min(1),
   stack: z.array(z.string().min(1)).min(1),
 });
@@ -124,6 +126,28 @@ export const certificationSchema = z.object({
   issuer: z.string().min(1),
   issued: z.string().min(1),
   credentialId: z.string().optional(),
+  category: z.enum(['Systems & Languages', 'Backend & Java', 'AI & Agents']),
+  featured: z.boolean(),
+  credentialUrl: z.string().url().optional(),
+});
+
+export const openSourceContributionSchema = z.object({
+  repo: z.string().min(1),
+  repoUrl: z.string().url(),
+  summary: z.string().min(1),
+  prCount: z.number().int().positive(),
+  prUrls: z.array(z.string().url()).min(1),
+});
+
+export const openSourceSnapshotSchema = z.object({
+  asOf: z.string().min(1),
+  publicRepos: z.number().int().positive(),
+  nonForkRepos: z.number().int().positive(),
+  forkRepos: z.number().int().nonnegative(),
+  externalMergedPrs: z.number().int().nonnegative(),
+  externalReposCount: z.number().int().nonnegative(),
+  topLanguages: z.array(z.object({ name: z.string().min(1), count: z.number().int().positive() })).min(1),
+  contributions: z.array(openSourceContributionSchema),
 });
 
 export const writingPostSchema = z.object({
@@ -145,6 +169,7 @@ export const portfolioContentSchema = z.object({
   experience: z.array(experienceSchema).min(1),
   education: z.array(educationSchema).min(1),
   certifications: z.array(certificationSchema).min(1),
+  openSource: openSourceSnapshotSchema,
   writing: z.array(writingPostSchema).min(1),
   formspreeEndpoint: z.string().url(),
 });

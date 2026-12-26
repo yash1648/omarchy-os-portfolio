@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Briefcase, Download, GraduationCap } from 'lucide-react';
+import { Award, Briefcase, Download, GitMerge, GraduationCap } from 'lucide-react';
 import { content } from '@/data/content';
 import { usePageMeta } from '@/lib/seo';
 
@@ -57,7 +57,7 @@ export const ExperiencePage: React.FC = () => {
                 </span>
               </div>
               <p className="font-mono text-xs text-primary">
-                {exp.company} · {exp.mode}
+                {exp.company}{exp.location ? ` · ${exp.location}` : ''} · {exp.mode}
               </p>
               <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground pt-1">
                 {exp.achievements.map((item) => (
@@ -102,26 +102,112 @@ export const ExperiencePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Open-Source Activity (Verified GitHub API Snapshot) */}
+      <section aria-labelledby="oss-heading" className="space-y-6">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="oss-heading" className="inline-flex items-center gap-2 text-xl font-semibold text-foreground">
+            <GitMerge size={19} aria-hidden="true" className="text-primary" />
+            Open-Source Activity
+          </h2>
+          <span className="font-mono text-[11px] text-muted-foreground">
+            Verified GitHub snapshot · {content.openSource.asOf}
+          </span>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-border bg-card p-4">
+            <div className="font-mono text-2xl font-semibold text-foreground tabular-nums">
+              {content.openSource.publicRepos}
+            </div>
+            <div className="text-xs text-muted-foreground">
+              Public repositories ({content.openSource.nonForkRepos} non-forks, {content.openSource.forkRepos} forks)
+            </div>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-4">
+            <div className="font-mono text-2xl font-semibold text-primary tabular-nums">
+              {content.openSource.externalMergedPrs}
+            </div>
+            <div className="text-xs text-muted-foreground">
+              Merged external PRs across {content.openSource.externalReposCount} repos
+            </div>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              Top Languages (Non-fork)
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {content.openSource.topLanguages.map((lang) => (
+                <span key={lang.name} className="rounded bg-muted px-2 py-0.5 font-mono text-[11px] text-foreground tabular-nums">
+                  {lang.name} {lang.count}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+          {content.openSource.contributions.map((contrib) => (
+            <div key={contrib.repo} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-start sm:justify-between">
+              <div className="space-y-1 max-w-2xl">
+                <a
+                  href={contrib.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                >
+                  {contrib.repo}
+                </a>
+                <p className="text-xs leading-relaxed text-muted-foreground">{contrib.summary}</p>
+              </div>
+              <span className="shrink-0 rounded-md border border-primary/30 bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-primary tabular-nums">
+                {contrib.prCount} merged {contrib.prCount === 1 ? 'PR' : 'PRs'}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Certifications */}
       <section aria-labelledby="cert-heading" className="space-y-6">
-        <h2 id="cert-heading" className="inline-flex items-center gap-2 text-xl font-semibold text-foreground">
-          <Award size={19} aria-hidden="true" className="text-primary" />
-          Certifications
-        </h2>
-        <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+        <div className="space-y-1.5">
+          <h2 id="cert-heading" className="inline-flex items-center gap-2 text-xl font-semibold text-foreground">
+            <Award size={19} aria-hidden="true" className="text-primary" />
+            Verified Certifications
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            Showing credentials verified from my current resume. Additional certificates hosted on
+            LinkedIn can be viewed directly on{' '}
+            <a
+              href={content.profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline underline-offset-2 hover:opacity-85"
+            >
+              my LinkedIn profile
+            </a>
+            .
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {content.certifications.map((cert) => (
-            <div key={cert.id} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-0.5">
-                <h3 className="text-sm font-semibold text-foreground">{cert.title}</h3>
+            <article
+              key={cert.id}
+              className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 space-y-4"
+            >
+              <div className="space-y-2">
+                <span className="inline-block rounded-md border border-primary/30 bg-accent-soft px-2 py-0.5 font-mono text-[10px] text-primary">
+                  {cert.category}
+                </span>
+                <h3 className="text-sm font-semibold leading-snug text-foreground">{cert.title}</h3>
                 <p className="text-xs text-muted-foreground">{cert.issuer}</p>
               </div>
-              <div className="flex flex-col sm:items-end gap-0.5 font-mono text-xs text-muted-foreground">
+              <div className="border-t border-border pt-3 flex flex-col gap-0.5 font-mono text-[11px] text-muted-foreground">
                 <span>Issued {cert.issued}</span>
                 {cert.credentialId && (
-                  <span className="text-[11px] text-primary">ID: {cert.credentialId}</span>
+                  <span className="text-primary break-all">ID: {cert.credentialId}</span>
                 )}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>

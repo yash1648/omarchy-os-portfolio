@@ -30,7 +30,7 @@ const homeJsonLd = {
     addressRegion: 'Maharashtra',
     addressCountry: 'IN',
   },
-  sameAs: [content.profile.github, content.profile.linkedin],
+  sameAs: [content.profile.github, content.profile.linkedin, content.profile.x],
 };
 
 export const HomePage: React.FC = () => {
@@ -117,6 +117,15 @@ export const HomePage: React.FC = () => {
                   <span>LinkedIn</span>
                 </a>
                 <a
+                  href={content.profile.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+                >
+                  <span aria-hidden="true" className="font-mono text-xs font-semibold">𝕏</span>
+                  <span>@GrimRustDev</span>
+                </a>
+                <a
                   href={`mailto:${content.profile.email}`}
                   className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
                 >
@@ -147,9 +156,15 @@ export const HomePage: React.FC = () => {
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-muted-foreground">Archive Projects</dt>
+                    <dt className="text-muted-foreground">Public GitHub</dt>
                     <dd className="text-right font-mono text-xs text-foreground tabular-nums">
-                      {content.projects.length - flagshipProjects.length} repositories
+                      {content.openSource.publicRepos} repos ({content.openSource.nonForkRepos} src)
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-muted-foreground">Ext. Merged PRs</dt>
+                    <dd className="text-right font-mono text-xs text-foreground tabular-nums">
+                      {content.openSource.externalMergedPrs} across {content.openSource.externalReposCount} repos
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">

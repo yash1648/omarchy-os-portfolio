@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Github, Search, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, Github, Search, X } from 'lucide-react';
 import { archiveProjects, content, flagshipProjects, projectCategories } from '@/data/content';
 import { StatusBadge } from '@/components/common/StatusBadge';
+import { InlineCodeText } from '@/components/common/InlineCodeText';
 import { ArchitectureDiagram } from '@/components/diagrams/ArchitectureDiagram';
 import { usePageMeta } from '@/lib/seo';
 import { cn } from '@/lib/utils';
@@ -62,8 +63,9 @@ export const ProjectsPage: React.FC = () => {
           Systems, backends &amp; developer tools
         </h1>
         <p className="text-base leading-relaxed text-muted-foreground">
-          Four flagship engineering case studies backed by architecture docs and real benchmarks,
-          alongside the nine open-source repositories in the project archive.
+          {flagshipProjects.length} flagship engineering case studies backed by architecture docs
+          and real benchmarks, alongside {archiveProjects.length} curated open-source repositories
+          in the project archive.
         </p>
       </header>
 
@@ -159,7 +161,7 @@ export const ProjectsPage: React.FC = () => {
                     </Link>
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    {project.description}
+                    <InlineCodeText text={project.description} />
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map((t) => (
@@ -233,7 +235,7 @@ export const ProjectsPage: React.FC = () => {
                     </span>
                   </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    {project.description}
+                    <InlineCodeText text={project.description} />
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {project.tech.map((t) => (
@@ -247,6 +249,17 @@ export const ProjectsPage: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2 sm:pt-1">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-primary/35 bg-accent-soft px-3 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+                    >
+                      <ExternalLink size={13} aria-hidden="true" />
+                      <span>Demo</span>
+                    </a>
+                  )}
                   <a
                     href={project.github}
                     target="_blank"

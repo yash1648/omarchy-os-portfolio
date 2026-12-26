@@ -285,6 +285,17 @@ export const ContactPage: React.FC = () => {
                   <span>LinkedIn — in/yashbagal666</span>
                 </a>
               </li>
+              <li>
+                <a
+                  href={content.profile.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-foreground hover:text-primary transition-colors"
+                >
+                  <span aria-hidden="true" className="w-4 text-center font-mono text-xs font-semibold">𝕏</span>
+                  <span>X — @GrimRustDev</span>
+                </a>
+              </li>
             </ul>
           </div>
 

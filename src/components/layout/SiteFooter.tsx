@@ -83,6 +83,17 @@ export const SiteFooter: React.FC = () => {
               </li>
               <li>
                 <a
+                  href={content.profile.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors"
+                >
+                  <span aria-hidden="true" className="w-[15px] text-center font-mono text-xs font-semibold">𝕏</span>
+                  X (@GrimRustDev)
+                </a>
+              </li>
+              <li>
+                <a
                   href={`mailto:${content.profile.email}`}
                   className="inline-flex items-center gap-2 text-foreground/85 hover:text-primary transition-colors"
                 >

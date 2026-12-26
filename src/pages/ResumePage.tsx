@@ -59,6 +59,9 @@ export const ResumePage: React.FC = () => {
             <a href={content.profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
               <Linkedin size={12} aria-hidden="true" /> linkedin.com/in/yashbagal666
             </a>
+            <a href={content.profile.x} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-foreground">
+              <span aria-hidden="true" className="font-mono font-semibold">𝕏</span> @GrimRustDev
+            </a>
           </div>
         </header>
 
@@ -73,7 +76,7 @@ export const ResumePage: React.FC = () => {
             <div key={exp.id} className="space-y-1.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-sm font-semibold text-foreground">
-                  {exp.role} — <span className="font-normal text-muted-foreground">{exp.company} ({exp.mode})</span>
+                  {exp.role} — <span className="font-normal text-muted-foreground">{exp.company}{exp.location ? `, ${exp.location}` : ''} ({exp.mode})</span>
                 </p>
                 <span className="font-mono text-xs text-muted-foreground tabular-nums">{exp.duration}</span>
               </div>

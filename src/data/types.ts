@@ -17,6 +17,7 @@ export type Profile = {
   email: string;
   github: string;
   linkedin: string;
+  x: string;
   portfolioUrl: string;
   resumeUrl: string;
   focusAreas: string[];
@@ -92,6 +93,7 @@ export type ExperienceItem = {
   role: string;
   duration: string;
   mode: string;
+  location?: string;
   achievements: string[];
   stack: string[];
 };
@@ -111,6 +113,28 @@ export type CertificationItem = {
   issuer: string;
   issued: string;
   credentialId?: string;
+  category: 'Systems & Languages' | 'Backend & Java' | 'AI & Agents';
+  featured: boolean;
+  credentialUrl?: string;
+};
+
+export type OpenSourceContribution = {
+  repo: string;
+  repoUrl: string;
+  summary: string;
+  prCount: number;
+  prUrls: string[];
+};
+
+export type OpenSourceSnapshot = {
+  asOf: string;
+  publicRepos: number;
+  nonForkRepos: number;
+  forkRepos: number;
+  externalMergedPrs: number;
+  externalReposCount: number;
+  topLanguages: { name: string; count: number }[];
+  contributions: OpenSourceContribution[];
 };
 
 export type WritingPost = {
@@ -132,6 +156,7 @@ export type PortfolioContent = {
   experience: ExperienceItem[];
   education: EducationItem[];
   certifications: CertificationItem[];
+  openSource: OpenSourceSnapshot;
   writing: WritingPost[];
   formspreeEndpoint: string;
 };

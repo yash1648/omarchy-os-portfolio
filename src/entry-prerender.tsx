@@ -44,7 +44,7 @@ export function getPrerenderRoutes(): PrerenderMeta[] {
           addressRegion: 'Maharashtra',
           addressCountry: 'IN',
         },
-        sameAs: [content.profile.github, content.profile.linkedin],
+        sameAs: [content.profile.github, content.profile.linkedin, content.profile.x],
       },
     },
     {

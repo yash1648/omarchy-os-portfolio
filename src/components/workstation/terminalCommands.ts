@@ -19,6 +19,7 @@ export const TERMINAL_COMMANDS = [
   'experience',
   'education',
   'certs',
+  'oss',
   'writing',
   'contact',
   'social',
@@ -58,6 +59,7 @@ Commands:
   experience           Show verified work history
   education            Show academic record
   certs                Show verified certifications
+  oss                  Show verified GitHub open-source activity
   writing              Show recent technical articles
   contact|social       Show email and profile links
   resume               Navigate to the printable resume page
@@ -127,6 +129,19 @@ Commands:
           .map((c) => `▸ ${c.title} — ${c.issuer} (Issued ${c.issued}${c.credentialId ? ` · ID: ${c.credentialId}` : ''})`)
           .join('\n'),
       };
+    case 'oss':
+      return {
+        output: [
+          `GitHub Snapshot (as of ${content.openSource.asOf}):`,
+          `  Public repos:        ${content.openSource.publicRepos} (${content.openSource.nonForkRepos} non-forks, ${content.openSource.forkRepos} forks)`,
+          `  External merged PRs: ${content.openSource.externalMergedPrs} across ${content.openSource.externalReposCount} repositories`,
+          `  Top languages:       ${content.openSource.topLanguages.map((l) => `${l.name} (${l.count})`).join(', ')}`,
+          '',
+          ...content.openSource.contributions.map(
+            (c) => `  ▸ ${c.repo} (${c.prCount} merged PRs)\n    ${c.summary}`
+          ),
+        ].join('\n'),
+      };
     case 'writing':
       return {
         output: content.writing
@@ -170,7 +185,8 @@ Commands:
           'OS:        Omarchy Workstation 2.0 (simulated)',
           'Stack:     React 18 · TypeScript · Tailwind',
           `Flagship:  ${flagshipProjects.length} case studies`,
-          `Archive:   ${content.projects.length - flagshipProjects.length} repositories`,
+          `Archive:   ${content.projects.length - flagshipProjects.length} curated repositories`,
+          `GitHub:    ${content.openSource.publicRepos} public (${content.openSource.externalMergedPrs} ext. PRs)`,
           `Writing:   ${content.writing.length} LinkedIn guides`,
           "Type 'help' for all commands.",
         ].join('\n'),

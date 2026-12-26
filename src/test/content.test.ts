@@ -19,8 +19,8 @@ describe('canonical portfolio content', () => {
     expect(slugs.size).toBe(content.projects.length);
   });
 
-  it('preserves all 9 archive projects with verified GitHub URLs', () => {
-    expect(archiveProjects).toHaveLength(9);
+  it('preserves all 9 original plus 7 verified additional archive projects', () => {
+    expect(archiveProjects).toHaveLength(16);
     const daily = getProjectBySlug('daily-diary-ai');
     const library = getProjectBySlug('library-management-system');
     const prBot = getProjectBySlug('pr-review-bot');
@@ -28,6 +28,16 @@ describe('canonical portfolio content', () => {
     expect(daily?.github).toBe('https://github.com/yash1648/Daily-Dairy-AI');
     expect(library?.github).toBe('https://github.com/yash1648/LibraryManagementSystem-Hibernate');
     expect(prBot?.language).toBe('Java');
+    expect(getProjectBySlug('microdocs-ai')?.github).toBe('https://github.com/yash1648/MicroDocsAI');
+    expect(getProjectBySlug('certichain')?.live).toBe('https://certichain-alpha.vercel.app');
+    expect(getProjectBySlug('ollama-rust')?.language).toBe('Rust');
+  });
+
+  it('includes verified GitHub open-source snapshot and X handle', () => {
+    expect(content.profile.x).toBe('https://x.com/GrimRustDev');
+    expect(content.openSource.publicRepos).toBe(63);
+    expect(content.openSource.externalMergedPrs).toBe(6);
+    expect(content.openSource.contributions).toHaveLength(3);
   });
 
   it('preserves all 16 external LinkedIn technical posts', () => {
