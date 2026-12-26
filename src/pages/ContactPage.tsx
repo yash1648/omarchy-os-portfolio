@@ -127,7 +127,7 @@ export const ContactPage: React.FC = () => {
                 onChange={(e) => setName(e.target.value)}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                placeholder="Jane Doe"
+                placeholder="Your name"
                 className="h-11 w-full rounded-lg border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
               />
               {errors.name && (
@@ -151,7 +151,7 @@ export const ContactPage: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                placeholder="jane@company.com"
+                placeholder="you@company.com"
                 className="h-11 w-full rounded-lg border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
               />
               {errors.email && (
@@ -222,14 +222,6 @@ export const ContactPage: React.FC = () => {
               )}
               <span>{status === 'submitting' ? 'Sending...' : 'Send Message'}</span>
             </button>
-
-            <a
-              href={`mailto:${content.profile.email}`}
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-background px-4 text-sm font-medium text-foreground hover:bg-muted transition-colors"
-            >
-              <Mail size={15} aria-hidden="true" />
-              <span>Email directly</span>
-            </a>
           </div>
         </form>
 
@@ -243,14 +235,14 @@ export const ContactPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 font-mono text-xs text-foreground hover:border-border-strong"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-background px-3.5 font-mono text-xs text-foreground transition-colors hover:border-border-strong"
               >
                 {copied ? <Check size={13} aria-hidden="true" className="text-primary" /> : <Copy size={13} aria-hidden="true" />}
                 {copied ? 'Copied' : 'Copy email'}
               </button>
               <a
                 href={`mailto:${content.profile.email}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 font-mono text-xs text-foreground hover:border-border-strong"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-background px-3.5 font-mono text-xs text-foreground transition-colors hover:border-border-strong"
               >
                 <Mail size={13} aria-hidden="true" />
                 Mail app

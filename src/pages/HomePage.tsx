@@ -9,6 +9,7 @@ import {
   GraduationCap,
   Linkedin,
   Mail,
+  MapPin,
   Monitor,
   Terminal,
 } from 'lucide-react';
@@ -54,8 +55,8 @@ export const HomePage: React.FC = () => {
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
+                <MapPin size={12} aria-hidden="true" className="text-primary shrink-0" />
                 <span>{content.profile.location}</span>
               </div>
 
@@ -72,10 +73,10 @@ export const HomePage: React.FC = () => {
                 {content.profile.intro}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
                 <Link
                   to="/projects"
-                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-4 sm:px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
                 >
                   <span>View Projects</span>
                   <ArrowRight size={16} aria-hidden="true" />
@@ -83,7 +84,7 @@ export const HomePage: React.FC = () => {
                 <a
                   href={content.profile.resumeUrl}
                   download
-                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-card px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-card px-4 sm:px-5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                 >
                   <Download size={16} aria-hidden="true" />
                   <span>Download Resume</span>
@@ -513,7 +514,7 @@ export const HomePage: React.FC = () => {
                     {content.certifications.map((cert) => (
                       <li key={cert.id} className="flex items-baseline justify-between gap-2">
                         <span className="text-foreground font-medium">{cert.title}</span>
-                        <span className="font-mono text-[11px] text-muted-foreground shrink-0">
+                        <span className="font-mono text-[11px] text-muted-foreground shrink-0 tabular-nums">
                           {cert.issuer} · {cert.issued}
                         </span>
                       </li>

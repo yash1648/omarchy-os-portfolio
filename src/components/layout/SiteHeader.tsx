@@ -77,7 +77,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenPalette }) => {
           <button
             type="button"
             onClick={onOpenPalette}
-            className="inline-flex h-9 w-9 sm:h-10 sm:w-auto items-center justify-center gap-2 rounded-lg border border-border bg-card px-0 sm:px-3 text-xs font-mono text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            className="inline-flex h-10 w-10 sm:w-auto items-center justify-center gap-2 rounded-lg border border-border bg-card px-0 sm:px-3 text-xs font-mono text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
             <Search size={14} aria-hidden="true" />
             <span className="hidden sm:inline">Search</span>
@@ -92,14 +92,14 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenPalette }) => {
             onClick={cycleTheme}
             aria-label={themeLabel}
             title={themeLabel}
-            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
             <ThemeIcon size={16} aria-hidden="true" />
           </button>
 
           <Link
             to="/desktop"
-            className="hidden sm:inline-flex h-10 items-center gap-1.5 rounded-lg border border-primary/35 bg-accent-soft px-3 text-xs font-mono font-medium text-primary transition-colors hover:bg-primary/20"
+            className="hidden sm:inline-flex h-10 items-center gap-1.5 rounded-lg border border-primary/35 bg-accent-soft px-3 text-xs font-mono font-medium text-primary transition-colors hover:bg-primary/15"
           >
             <Monitor size={14} aria-hidden="true" />
             <span>Omarchy OS</span>
@@ -112,7 +112,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onOpenPalette }) => {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 lg:hidden items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-muted"
+            className="inline-flex h-10 w-10 lg:hidden items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:bg-muted"
           >
             {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>

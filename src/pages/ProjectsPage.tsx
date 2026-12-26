@@ -129,7 +129,7 @@ export const ProjectsPage: React.FC = () => {
               updateQuery('');
               updateCategory('All');
             }}
-            className="inline-flex h-9 items-center rounded-md border border-border-strong px-3 font-mono text-xs text-foreground hover:bg-muted"
+            className="inline-flex h-10 items-center rounded-md border border-border-strong px-4 font-mono text-xs text-foreground transition-colors hover:bg-muted"
           >
             Reset filters
           </button>

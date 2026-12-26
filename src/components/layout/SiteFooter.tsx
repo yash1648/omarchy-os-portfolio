@@ -33,7 +33,7 @@ export const SiteFooter: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 font-mono text-xs text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-border bg-background px-3.5 font-mono text-xs text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
               >
                 {copied ? <Check size={13} aria-hidden="true" className="text-primary" /> : <Copy size={13} aria-hidden="true" />}
                 {copied ? 'Copied' : content.profile.email}

@@ -115,23 +115,23 @@ export const ExperiencePage: React.FC = () => {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-border bg-card p-4">
+          <div className="flex flex-col justify-center gap-1 rounded-xl border border-border bg-card p-4">
             <div className="font-mono text-2xl font-semibold text-foreground tabular-nums">
               {content.openSource.publicRepos}
             </div>
-            <div className="text-xs text-muted-foreground">
+            <div className="text-xs leading-relaxed text-muted-foreground">
               Public repositories ({content.openSource.nonForkRepos} non-forks, {content.openSource.forkRepos} forks)
             </div>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4">
+          <div className="flex flex-col justify-center gap-1 rounded-xl border border-border bg-card p-4">
             <div className="font-mono text-2xl font-semibold text-primary tabular-nums">
               {content.openSource.externalMergedPrs}
             </div>
-            <div className="text-xs text-muted-foreground">
+            <div className="text-xs leading-relaxed text-muted-foreground">
               Merged external PRs across {content.openSource.externalReposCount} repos
             </div>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
+          <div className="flex flex-col justify-center gap-2 rounded-xl border border-border bg-card p-4">
             <div className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
               Top Languages (Non-fork)
             </div>
@@ -147,19 +147,19 @@ export const ExperiencePage: React.FC = () => {
 
         <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {content.openSource.contributions.map((contrib) => (
-            <div key={contrib.repo} className="flex flex-col gap-2 p-5 sm:flex-row sm:items-start sm:justify-between">
+            <div key={contrib.repo} className="flex flex-col gap-2.5 p-5 sm:flex-row sm:items-start sm:justify-between">
               <div className="space-y-1 max-w-2xl">
                 <a
                   href={contrib.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                  className="font-mono text-sm font-semibold text-foreground hover:text-primary transition-colors break-words"
                 >
                   {contrib.repo}
                 </a>
                 <p className="text-xs leading-relaxed text-muted-foreground">{contrib.summary}</p>
               </div>
-              <span className="shrink-0 rounded-md border border-primary/30 bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-primary tabular-nums">
+              <span className="self-start shrink-0 whitespace-nowrap rounded-md border border-primary/30 bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-primary tabular-nums">
                 {contrib.prCount} merged {contrib.prCount === 1 ? 'PR' : 'PRs'}
               </span>
             </div>
@@ -201,7 +201,7 @@ export const ExperiencePage: React.FC = () => {
                 <h3 className="text-sm font-semibold leading-snug text-foreground">{cert.title}</h3>
                 <p className="text-xs text-muted-foreground">{cert.issuer}</p>
               </div>
-              <div className="border-t border-border pt-3 flex flex-col gap-0.5 font-mono text-[11px] text-muted-foreground">
+              <div className="border-t border-border pt-3 flex flex-col gap-0.5 font-mono text-[11px] text-muted-foreground tabular-nums">
                 <span>Issued {cert.issued}</span>
                 {cert.credentialId && (
                   <span className="text-primary break-all">ID: {cert.credentialId}</span>
