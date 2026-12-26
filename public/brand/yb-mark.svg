@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="YB monogram">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B0F0E" stroke="#34D399" stroke-opacity="0.35" stroke-width="2" />
+  <path d="M16 19L24.5 33V45M33 19L24.5 33" stroke="#E7EDE9" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M35.5 19H43.5C47.366 19 50 21.3 50 24.8C50 27.4 48.5 29.4 46.2 30.3C49.2 31.1 51 33.4 51 36.7C51 41.2 47.7 44 43 44H35.5V19Z" stroke="#34D399" stroke-width="4" stroke-linejoin="round" />
+  <path d="M35.5 31H43.5" stroke="#34D399" stroke-width="3.6" stroke-linecap="round" />
+</svg>
